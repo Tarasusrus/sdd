@@ -9,3 +9,7 @@
 - [Сравнение Spec Kit, OpenSpec и Kiro с текущей методикой](001-spec-traceability/methods.md)
 - [Английский для агентов, YAML, TOML и проверка документов](001-spec-traceability/formats.md)
 - [Граф связей, паспорта фич и объектов, паттерн Specification](001-spec-traceability/graph.md)
+
+## 002. Фабрика агентов
+
+[Два значения термина и пример применения SDD](002-agent-factory/report.md)
