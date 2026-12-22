@@ -41,3 +41,7 @@
 ## 009. Жизненный цикл агента
 
 [Схема запуска и завершения, границы ответственности, примеры задачи и результата](009-agent-lifecycle/README.md)
+
+## 010. Термины фабрики ПО
+
+[Как понимают Feature Factory, Software Factory и Agent Factory](010-factory-terminology/report.md)
