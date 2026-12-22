@@ -4,7 +4,7 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 **[Research and experiments (in Russian)](research/README.md)** — Explore specification graphs, feature passports, agent workflows, and code quality checks. The collection includes webinar transcripts, independent critiques, and proposed experiments. Some ideas are still untested.
 
-[Software factory workflow · draft diagram in Russian](research/008-software-factory/README.md)
+[Software factory workflow](research/008-software-factory/README.md) · [Agent lifecycle](research/009-agent-lifecycle/README.md) — draft diagrams in Russian
 
 The core idea: a spec is intent that survives the conversation. The chat closes, the channel scrolls, the author forgets. The spec stays. Code answers *how*, git answers *when*, the spec answers *why* — and *why* decays the fastest.
 

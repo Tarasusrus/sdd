@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1240" viewBox="0 0 1320 1240"><title>Жизненный цикл агента</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#506983" d="M0 0L6 3L0 6Z"/></marker></defs><g font-family="Arial, sans-serif">
+<rect x="0" y="0" width="1320" height="1240" rx="0" fill="#f4f7fa"/>
+<text x="42" y="57" font-size="40" fill="#172f46" font-weight="700">Жизненный цикл агента</text>
+<text x="44" y="94" font-size="21" fill="#172f46" font-weight="400">Одна попытка выполнить одну задачу. За сохранность работы и освобождение ресурсов отвечает фабрика агентов.</text>
+<text x="1088" y="53" font-size="18" fill="#506983" font-weight="700">SDD   /   ПРОЕКТ  0.2</text>
+<rect x="40" y="125" width="1240" height="193" rx="20" fill="#dfeefa"/>
+<text x="62" y="161" font-size="24" fill="#16578e" font-weight="700">01   Создание  /  Фабрика</text>
+<text x="1260.0" y="161" font-size="19" fill="#172f46" font-weight="400"></text>
+<text x="1256" y="160" text-anchor="end" font-size="18" fill="#16578e">До старта проверить допустимость задачи и прав</text>
+<rect x="60" y="178" width="380" height="120" rx="14" fill="white"/>
+<text x="77" y="210" font-size="21" fill="#16578e" font-weight="700">Получить задачу</text>
+<text x="77" y="245" font-size="19" fill="#172f46" font-weight="400">Принять цель, критерии, версию</text>
+<text x="77" y="272" font-size="19" fill="#172f46" font-weight="400">кода, лимиты и разрешения.</text>
+<path d="M440 238h28" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="470" y="178" width="380" height="120" rx="14" fill="white"/>
+<text x="487" y="210" font-size="21" fill="#16578e" font-weight="700">Выбрать профиль</text>
+<text x="487" y="245" font-size="19" fill="#172f46" font-weight="400">По типу работы выбрать роль,</text>
+<text x="487" y="272" font-size="19" fill="#172f46" font-weight="400">модель и нужные инструменты.</text>
+<path d="M850 238h28" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="880" y="178" width="380" height="120" rx="14" fill="white"/>
+<text x="897" y="210" font-size="21" fill="#16578e" font-weight="700">Создать экземпляр</text>
+<text x="897" y="245" font-size="19" fill="#172f46" font-weight="400">Собрать минимум контекста.</text>
+<text x="897" y="272" font-size="19" fill="#172f46" font-weight="400">Выдать временную рабочую среду.</text>
+<path d="M660 318v29" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="349" width="1240" height="193" rx="20" fill="#eee8fc"/>
+<text x="62" y="385" font-size="24" fill="#644099" font-weight="700">02   Выполнение  /  Агент под наблюдением</text>
+<text x="1260.0" y="385" font-size="19" fill="#172f46" font-weight="400"></text>
+<text x="1256" y="384" text-anchor="end" font-size="18" fill="#644099">Супервизор следит за временем, расходами и доступностью</text>
+<rect x="60" y="402" width="380" height="120" rx="14" fill="white"/>
+<text x="77" y="434" font-size="21" fill="#644099" font-weight="700">Начать попытку</text>
+<text x="77" y="469" font-size="19" fill="#172f46" font-weight="400">Записать номер запуска, задачу</text>
+<text x="77" y="496" font-size="19" fill="#172f46" font-weight="400">и исходную версию проекта.</text>
+<path d="M440 462h28" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="470" y="402" width="380" height="120" rx="14" fill="white"/>
+<text x="487" y="434" font-size="21" fill="#644099" font-weight="700">Сделать работу</text>
+<text x="487" y="469" font-size="19" fill="#172f46" font-weight="400">Кодер пишет код, запускает тесты</text>
+<text x="487" y="496" font-size="19" fill="#172f46" font-weight="400">и фиксирует важные решения.</text>
+<path d="M850 462h28" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="880" y="402" width="380" height="120" rx="14" fill="white"/>
+<text x="897" y="434" font-size="21" fill="#644099" font-weight="700">Сохранить прогресс</text>
+<text x="897" y="469" font-size="19" fill="#172f46" font-weight="400">Система периодически копирует</text>
+<text x="897" y="496" font-size="19" fill="#172f46" font-weight="400">правки и журнал вне процесса.</text>
+<path d="M660 542v29" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="573" width="1240" height="193" rx="20" fill="#fbe9d9"/>
+<text x="62" y="609" font-size="24" fill="#90441e" font-weight="700">03   Остановка  /  Супервизор</text>
+<text x="1260.0" y="609" font-size="19" fill="#172f46" font-weight="400"></text>
+<text x="1256" y="608" text-anchor="end" font-size="18" fill="#90441e">Выбрать один из трёх путей</text>
+<rect x="60" y="626" width="380" height="120" rx="14" fill="white"/>
+<text x="77" y="658" font-size="21" fill="#90441e" font-weight="700">Работа закончена</text>
+<text x="77" y="693" font-size="19" fill="#172f46" font-weight="400">Принять результат, ограничения</text>
+<text x="77" y="720" font-size="19" fill="#172f46" font-weight="400">и список нерешённых вопросов.</text>
+<rect x="470" y="626" width="380" height="120" rx="14" fill="white"/>
+<text x="487" y="658" font-size="21" fill="#90441e" font-weight="700">Отмена или лимит</text>
+<text x="487" y="693" font-size="19" fill="#172f46" font-weight="400">Запретить новые действия. Дать</text>
+<text x="487" y="720" font-size="19" fill="#172f46" font-weight="400">время на сохранение и остановку.</text>
+<rect x="880" y="626" width="380" height="120" rx="14" fill="white"/>
+<text x="897" y="658" font-size="21" fill="#90441e" font-weight="700">Авария или зависание</text>
+<text x="897" y="693" font-size="19" fill="#172f46" font-weight="400">Остановить процесс, если он жив.</text>
+<text x="897" y="720" font-size="19" fill="#172f46" font-weight="400">Взять последнюю доступную копию.</text>
+<path d="M250 766v13H1070V766M660 766v13" fill="none" stroke="#506983" stroke-width="2.5"/>
+<path d="M660 779v17" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="797" width="1240" height="193" rx="20" fill="#d8f1eb"/>
+<text x="62" y="833" font-size="24" fill="#006657" font-weight="700">04   Завершение  /  Инфраструктура</text>
+<text x="1260.0" y="833" font-size="19" fill="#172f46" font-weight="400"></text>
+<text x="1256" y="832" text-anchor="end" font-size="18" fill="#006657">Общий порядок для всех исходов</text>
+<rect x="60" y="850" width="380" height="120" rx="14" fill="white"/>
+<text x="77" y="882" font-size="21" fill="#006657" font-weight="700">Закрыть доступ</text>
+<text x="77" y="917" font-size="19" fill="#172f46" font-weight="400">Отозвать права агента. Записать</text>
+<text x="77" y="944" font-size="19" fill="#172f46" font-weight="400">статус, изменения, тесты и журнал.</text>
+<path d="M440 910h28" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="470" y="850" width="380" height="120" rx="14" fill="white"/>
+<text x="487" y="882" font-size="21" fill="#006657" font-weight="700">Проверить копию</text>
+<text x="487" y="917" font-size="19" fill="#172f46" font-weight="400">Удалить рабочую среду только</text>
+<text x="487" y="944" font-size="19" fill="#172f46" font-weight="400">после проверки сохранённой копии.</text>
+<path d="M850 910h28" stroke="#506983" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="880" y="850" width="380" height="120" rx="14" fill="white"/>
+<text x="897" y="882" font-size="21" fill="#006657" font-weight="700">Передать результат</text>
+<text x="897" y="917" font-size="19" fill="#172f46" font-weight="400">Вернуть ссылки фабрике фич.</text>
+<text x="897" y="944" font-size="19" fill="#172f46" font-weight="400">Она решает, что делать дальше.</text>
+<rect x="40" y="1023" width="1240" height="129" rx="18" fill="#162f48"/>
+<text x="64" y="1059" font-size="22" fill="#a6dfef" font-weight="700">Если завершение прервалось</text>
+<text x="64" y="1095" font-size="20" fill="white" font-weight="400">Повторить сохранение и очистку с тем же номером запуска. Не создавать второй архив или дубликат задачи.</text>
+<text x="64" y="1127" font-size="19" fill="#e4edf5" font-weight="400">Если копия не подтверждена, изолировать среду без доступа агента и сообщить об ошибке. Новая попытка получит свой номер.</text>
+<text x="46" y="1197" font-size="19" fill="#172f46" font-weight="400">Исходы попытки     •     выполнено     •     заблокировано     •     отменено     •     сбой     |     Приёмка фичи — отдельное решение.</text></g></svg>
