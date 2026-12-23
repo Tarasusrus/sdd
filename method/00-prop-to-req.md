@@ -15,7 +15,7 @@ Important: Use AskUserQuestion to clarify questions with the user. Ask sequentia
 
 Feature Request
 
-See @file:proposal.md
+See @file:spec/proposal.md
 
 Project Context
 

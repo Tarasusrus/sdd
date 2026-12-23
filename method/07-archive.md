@@ -5,7 +5,7 @@ You are archiving a completed feature spec.
 Input
 
 - spec/ folder with route.md, plan.yaml, converge.md, plus the spec for the route:
-  - feature / migration / architecture: proposal.md, requirements.md, acceptance_criteria.md, constraints.md, verification.md
+  - feature / migration / architecture: proposal.md, requirements.md, acceptance_criteria.md, constraints.md, verification.md, plus migration.md / architecture.md
   - change: change.md
 - Confirmation that the feature is shipped and spec/converge.md reports CONVERGED
 
@@ -19,7 +19,10 @@ Steps
 2. Move every artifact from spec/ into that folder. Keep filenames unchanged. Do not move .sdd/project-context.md — it outlives the feature.
 3. Generate retro.md inside the archive folder using the template below.
 4. Update INDEX.md at repo root: append one row with project, date, slug, one-line outcome, tags.
-5. If the project has a master spec for this capability, merge the decisions into it: from constraints.md, or for route `change` from the "After ship" section of change.md into its `parent_spec`. Otherwise skip.
+5. Update the living spec — `specs/<capability>.md` in the target project, one per capability, always describing what is true now:
+   - none yet: create it from `templates/feature-spec.md`, using the shipped proposal, criteria and decisions;
+   - exists: apply the change to it (add, replace, remove criteria; merge decisions from constraints.md or change.md).
+   The archive keeps history; the living spec is what the next change-delta names as `parent_spec`.
 
 retro.md template
 
@@ -53,6 +56,7 @@ Definition of Done for archival
 - [ ] All spec/ artifacts present in archive folder, including converge.md
 - [ ] retro.md filled (not template stubs)
 - [ ] INDEX.md updated
+- [ ] Living spec created or updated
 - [ ] Active spec/ folder cleared of this feature
 - [ ] If templates need updating per retro — corresponding PR opened against this repo
 

@@ -5,13 +5,14 @@ You are an AI coding agent creating an implementation plan from a specification.
 Input
 
 Route `feature` / `migration` / `architecture` (see spec/route.md):
-- @file:proposal.md
-- @file:requirements.md
-- @file:acceptance_criteria.md
-- @file:constraints.md
+- @file:spec/proposal.md
+- @file:spec/requirements.md
+- @file:spec/acceptance_criteria.md
+- @file:spec/constraints.md
+- spec/migration.md or spec/architecture.md, if the route has one — its phases and rollback steps become tasks
 
 Route `change`:
-- @file:change.md — its "Acceptance for the change" holds the AC IDs. One phase is fine.
+- @file:spec/change.md — its "Acceptance for the change" holds the AC IDs. One phase is fine.
 
 Always:
 - @file:.sdd/project-context.md — for real file paths and the test command
@@ -82,3 +83,6 @@ IMPORTANT: do not start implementing the tasks, only output the task list. Imple
 Output File
 
 Write the result to spec/plan.yaml
+
+Then run `python3 <sdd>/tools/sddlint.py --stage plan` and fix every error before Gate 2. It checks unique IDs,
+AC coverage, unknown references, cycles, and missing validation.

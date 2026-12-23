@@ -15,7 +15,9 @@ Precondition: the user said "go" at Gate 2 (see method/sdd.md). If not, stop and
 Loop
 
 1. Pick the next task: `status: todo`, every `depends_on` is `done`. If several qualify and do not touch
-   the same files, they may run in parallel.
+   the same files, they may run in parallel — each in its own git worktree, merged one at a time, with
+   `validation` re-run after every merge. Without worktrees, run them one by one: a shared tree mixes two
+   tasks in one test run and one commit. Only the orchestrator writes plan.yaml.
 2. Set it to `status: doing` in plan.yaml.
 3. Dispatch it to a fresh subagent (or, if your agent has no subagents, do it yourself in a clean pass).
    The executor may be a cheaper or local model — the spec removed the ambiguity.
@@ -52,7 +54,9 @@ Rules
 Resuming
 
 Re-running this step continues from plan.yaml statuses. A task left in `doing` from a crashed session
-is reset to `todo` and re-run from scratch.
+may have left half-written files. Before resetting it to `todo`, look at `git status`: show the user what is
+uncommitted, and stash it (`git stash push -u -m <task-id>`) so the retry starts from the last accepted commit.
+Never discard it: it may be the user's own work.
 
 Output
 

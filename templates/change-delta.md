@@ -24,7 +24,9 @@ tags: []
 - Tests to update: {list or "tbd"}
 
 ## Acceptance for the change
-- [ ] {testable}
+- [ ] AC-1 — WHEN {trigger} THEN {action} SHALL {observable outcome}
+
+{IDs are permanent: never renumber, never reuse. The plan and the convergence report point at them.}
 
 ## Decisions & Trade-offs
 - **{decision}** — {why}.
