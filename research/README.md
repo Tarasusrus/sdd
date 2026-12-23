@@ -45,3 +45,7 @@
 ## 010. Термины фабрики ПО
 
 [Как понимают Feature Factory, Software Factory и Agent Factory](010-factory-terminology/report.md)
+
+## 011. Паспорта документов в пользовательской сессии
+
+[Паспорт файла и история в обычной папке без Git, точки проверок и критерии для каркаса](011-document-passports/README.md)
