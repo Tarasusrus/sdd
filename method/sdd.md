@@ -8,6 +8,9 @@ Input
 The task, in the user's words: $ARGUMENTS
 If empty, ask the user for it in one question.
 
+Paths: `method/`, `templates/` and `tools/` live in the SDD repo, not in the target project. Resolve them from the folder
+this file was read from. `spec/`, `specs/` and `.sdd/` live in the target project.
+
 Step 0 — Project context
 
 1. If `.sdd/project-context.md` exists, read it.
@@ -30,12 +33,17 @@ Score the task against these signals:
 - requirements are vague, or there are several reasonable ways to read the task
 - moves data or behaviour from one state to another (storage, infra, contract version)
 
+Signals are not equal. These are RISK signals — one is enough to change the process, however small the diff:
+- DB schema, public API, event or contract change
+- moving data or behaviour between states
+- money, permissions, personal data, or anything that cannot be undone
+
 Pick the route:
 
 | Route | When | Path |
 |-------|------|------|
 | `direct` | 0 signals. Typo, one-file fix, obvious bug with a clear repro | implement → run tests → done |
-| `change` | 1–2 signals, modifies something that already exists | clarify → `templates/change-delta.md` → 04 → 05 → 06 → 07 |
+| `change` | 1–2 signals, modifies something that already exists | clarify → `templates/change-delta.md` → 04 → 05 → 06 → 07. With a RISK signal: 03 before 04 |
 | `feature` | 3+ signals, or a new capability | interview → 00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 |
 | `migration` | moves between two states | as `feature`, with `templates/migration.md` as the design doc; rollback plan is mandatory |
 | `architecture` | sets or changes a module boundary / contract | as `feature`, with `templates/architecture.md` as the design doc |

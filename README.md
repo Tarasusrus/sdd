@@ -12,6 +12,7 @@ This repo holds:
 
 - **`method/`** — the prompt pipeline that turns a raw idea into an executable plan
 - **`templates/`** — spec shapes for the four cases that actually show up
+- **`tools/`** — `sddlint.py`, a script that checks a `spec/` folder: IDs, coverage, cycles, stale evidence
 - **`examples/`** — sanitized, real artifacts (private archive lives in `sdd-archive`)
 - **`INDEX.md`** — index of archived specs
 
@@ -33,13 +34,21 @@ You don't have to decide by hand: start every task with `method/sdd.md` and it p
 /sdd <task in your own words>
 ```
 
+Install once (Claude Code; other agents: point them at the same file):
+
+```
+git clone https://github.com/Tarasusrus/sdd ~/.sdd-method
+mkdir -p ~/.claude/commands
+echo 'Read ~/.sdd-method/method/sdd.md and follow it. Task: $ARGUMENTS' > ~/.claude/commands/sdd.md
+```
+
 1. **Project context.** First run in a project creates `.sdd/project-context.md` from the code (stack, layout, conventions, test commands, do-not-touch). Every later step reads it, so prompts stay project-agnostic.
 2. **Triage.** Reads the code the task points at, scores it against a few signals (3+ files, schema / public API, >30 min, a "why" decision, vague requirements, state migration) and picks a route:
 
 | Route | When | Path |
 |-------|------|------|
 | `direct` | no signals | implement → tests → done |
-| `change` | 1–2 signals, modifies existing behaviour | clarify (≤5 questions) → `change-delta` → plan → implement → converge → archive |
+| `change` | 1–2 signals, modifies existing behaviour | clarify (≤5 questions) → `change-delta` → plan → implement → converge → archive. A risk signal (schema, public API, money, permissions, data move) adds verification before the plan |
 | `feature` | 3+ signals or new capability | full pipeline below |
 | `migration` / `architecture` | state move / module boundary | full pipeline with the matching template |
 
