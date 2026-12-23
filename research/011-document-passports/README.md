@@ -48,7 +48,7 @@
 
 | Источник | Доступ | Что видно |
 |---|---|---|
-| [ISO, IEC 82045-1:2001](https://www.iso.org/standard/34513.html) | Страница отдаёт 403 автоматическому чтению | Ничего. Поисковая выдача сообщает о подтверждении стандарта в 2021 году, сам статус не проверен |
+| [ISO, IEC 82045-1:2001](https://committee.iso.org/standard/34159.html) | Адрес на www.iso.org отдаёт 403 автоматическому чтению, на committee.iso.org проверен только заголовок страницы | Название стандарта. Поисковая выдача сообщает о подтверждении стандарта в 2021 году, сам статус не проверен |
 | [IEC 82045-2:2004, IEC Webstore](https://webstore.iec.ch/en/publication/7509) | Страница читается, бесплатного превью на ней не найдено | Аннотация, издание 1.0 от 2004-12-13, срок стабильности 2028, включена поправка октября 2014 года |
 | [Превью IEC 82045-1 у VDE](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec82045-1%7Bed1.0%7Db.pdf) | 15 страниц, без покупки | Оглавление, введение, область применения, нормативные ссылки, начало раздела определений |
 | [Образец EN 82045-2 у iTeh](https://cdn.standards.iteh.ai/samples/15911/7aa9578417074e1e98dbc2f625d8b802/SIST-EN-82045-2-2006.pdf) | 15 страниц, без покупки | Оглавление, введение, область применения, нормативные ссылки, первые четыре определения |
@@ -382,7 +382,7 @@ approval: {revision: 1, sha256: 9f2c…e41a, by: human, at: 2026-12-23T07:20:00Z
 
 ## 11. Ограничения проверки
 
-- Страницы ISO недоступны автоматическому чтению: ответ 403. Статус IEC 82045-1 после 2021 года не подтверждён.
+- Страницы на www.iso.org недоступны автоматическому чтению: ответ 403. На committee.iso.org проверены только заголовки страниц обеих частей. Статус IEC 82045-1 после 2021 года не подтверждён.
 - Прочитаны 15 страниц превью каждой части. Разделы 4–7 первой части, раздел 8 и приложения второй части недоступны. Всё, что опирается только на заголовки, помечено.
 - CommonMark прочитан частично. Нативные хуки проверены только в Claude Code по документации, без запуска.
 - Ни одна проверка из раздела 8 не выполнялась. Каркаса нет.
@@ -390,8 +390,8 @@ approval: {revision: 1, sha256: 9f2c…e41a, by: human, at: 2026-12-23T07:20:00Z
 
 ## Источники
 
-- IEC 82045-1:2001 Document management — Part 1: Principles and methods. [Страница ISO](https://www.iso.org/standard/34513.html), [превью VDE](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec82045-1%7Bed1.0%7Db.pdf).
-- IEC 82045-2:2004 Document management — Part 2: Metadata elements and information reference model. [IEC Webstore](https://webstore.iec.ch/en/publication/7509), [образец SIST EN 82045-2:2006 у iTeh](https://cdn.standards.iteh.ai/samples/15911/7aa9578417074e1e98dbc2f625d8b802/SIST-EN-82045-2-2006.pdf).
+- IEC 82045-1:2001 Document management — Part 1: Principles and methods. [Страница ISO](https://committee.iso.org/standard/34159.html), [превью VDE](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec82045-1%7Bed1.0%7Db.pdf).
+- IEC 82045-2:2004 Document management — Part 2: Metadata elements and information reference model. [Страница ISO](https://committee.iso.org/standard/34513.html), [IEC Webstore](https://webstore.iec.ch/en/publication/7509), [образец SIST EN 82045-2:2006 у iTeh](https://cdn.standards.iteh.ai/samples/15911/7aa9578417074e1e98dbc2f625d8b802/SIST-EN-82045-2-2006.pdf).
 - [DCMI Metadata Terms, 2020-01-20](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/).
 - [CommonMark Spec 0.31.2](https://spec.commonmark.org/0.31.2/), [Pandoc User's Guide, Metadata blocks](https://pandoc.org/MANUAL.html).
 - [RFC 9562, Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html).
