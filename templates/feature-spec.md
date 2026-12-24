@@ -24,8 +24,8 @@ tags: []
 - {bullet — required, not optional. Half of all rework starts with "I thought we'd also do X".}
 
 ## Acceptance checklist
-- [ ] {testable, binary yes/no}
-- [ ] {testable, binary yes/no}
+- [ ] AC-1.1 — {testable, binary yes/no}
+- [ ] AC-1.2 — {testable, binary yes/no}
 
 ## Constraints
 {Hard limits: latency, compatibility, security, regulatory.}

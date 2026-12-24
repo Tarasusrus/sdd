@@ -8,9 +8,11 @@ Review the specification package and identify any gaps, contradictions, or ambig
 
 Input
 
-- @file:requirements.md
-- @file:acceptance_criteria.md
-- @file:constraints.md
+- @file:spec/requirements.md
+- @file:spec/acceptance_criteria.md
+- @file:spec/constraints.md
+- spec/migration.md or spec/architecture.md, if the route has one
+- Route `change` sent here by a risk signal: @file:spec/change.md instead of the three files above
 
 Checklist
 
@@ -29,6 +31,9 @@ Implementability
 - [ ] Technical constraints are specific enough to be validated
 - [ ] No circular dependencies in component design
 - [ ] All external dependencies identified
+
+Reversibility (route `migration`)
+- [ ] Every phase has a rollback action and a data integrity check
 
 Testability
 - [ ] Each AC maps to at least one test case

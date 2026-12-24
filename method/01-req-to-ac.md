@@ -4,11 +4,11 @@ You are a QA Architect writing formal acceptance criteria for an AI coding agent
 
 Context
 
-See @file:proposal.md
+See @file:spec/proposal.md
 
 Task
 
-Analyze the list of requirements in @file:requirements.md
+Analyze the list of requirements in @file:spec/requirements.md
 Write acceptance criteria using WHEN-THEN-SHALL format.
 
 Format Rules
