@@ -6,6 +6,14 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 [Software factory workflow](research/008-software-factory/README.md) · [Agent lifecycle](research/009-agent-lifecycle/README.md) — draft diagrams in Russian
 
+## Meet the crew
+
+<img src="assets/archivist.svg" width="240" alt="Pixel art portrait of the Archivist: a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, sitting at an archive desk with an open ledger and a card box with a red flag">
+
+**The Archivist** is a grumpy house-spirit butler who watches over the journal and the documents. He checks every new revision, looks for orphans and broken links, and raises a red flag when something is out of order. *Name to be decided. The role is still being designed.*
+
+---
+
 The core idea: a spec is intent that survives the conversation. The chat closes, the channel scrolls, the author forgets. The spec stays. Code answers *how*, git answers *when*, the spec answers *why* — and *why* decays the fastest.
 
 This repo holds:
