@@ -24,6 +24,7 @@ This repo holds:
 
 - **`method/`** — the prompt pipeline that turns a raw idea into an executable plan
 - **`templates/`** — spec shapes for the four cases that actually show up
+- **`shapito/`** — the first working piece of the tool: document passports, the journal and the revision store ([details](shapito/README.md))
 - **`tools/`** — `sddlint.py`, a script that checks a `spec/` folder: IDs, coverage, cycles, stale evidence
 - **`examples/`** — sanitized, real artifacts (private archive lives in `sdd-archive`)
 - **`INDEX.md`** — index of archived specs
