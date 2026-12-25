@@ -12,9 +12,11 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 ## Meet the crew
 
-<img src="assets/archivist.svg" width="240" alt="Pixel art portrait of the Archivist: a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, sitting at an archive desk with an open ledger and a card box with a red flag">
+<img src="assets/crew.svg" width="560" alt="Pixel art of two characters at one long desk. Left: the Archivist, a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, with an open ledger and a card box with a red flag. Right: the Scarecrow, with a burlap face, a stitched smile and a pointed blue hat, with a large sheet of paper and three small task cards">
 
 **The Archivist** is a grumpy house-spirit butler who watches over the journal and the document passports. He cares about the card boxes, not about what the papers inside say. He checks that every document has a valid passport, looks for orphans and outdated inputs, and fixes the service fields himself. Everything else gets a red flag, and the agent takes it from there. *The role is still being designed.*
+
+**The Scarecrow** is the analyst, borrowed from *The Wonderful Wizard of Oz*: he went looking for brains and did the thinking for everyone on the way. He takes a finished spec and cuts it into tasks, each small enough for one agent to finish in one go. When an agent hits a wall, the task comes back to him: he re-cuts the remaining work or sends a faulty requirement back to the spec. *The role is still being designed.*
 
 ---
 
