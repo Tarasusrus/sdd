@@ -23,6 +23,7 @@ Read everything the project already has: decisions, research, notes, code. Then 
 
 - `## Decided` — what is already settled, with a link to the source of each point
 - `## Rejected` — what was turned down and why
+- `## Direction` — where the whole project is heading, and which slice of it this work is
 - `## Open` — what is unknown, and where the materials contradict each other
 - `## Sources` — what you read
 
@@ -36,11 +37,12 @@ each with the answer you would assume. Then stop and wait. If the owner says "de
 
 Step 3 — Goal
 
-Create a `goal` document derived from the context, at most one page:
+Create a `goal` document derived from the context, at most one page. The owner approves the boundaries together with the goal:
 
 - `## Problem` — what hurts, for whom, how often
 - `## Outcome` — what will be true when it is solved, in words the owner can verify
-- `## Out of scope`
+- `## Boundaries` — what the people or agents doing this work may change, run and send outside; anything not named is forbidden
+- `## Out of scope` — what belongs to later steps, so that this one does not get in their way
 - `## Assumptions` — everything you decided yourself
 
 Only the owner approves the goal. Never run `shapito approve` yourself. Show the goal, then stop and wait.
@@ -58,6 +60,7 @@ Problem: which part of the problem this solves
 - Describe behaviour, not implementation. If a requirement names a mechanism, it must say why no other would do.
 - Every criterion can be checked on its own. Include failures and attempts to get around the rule, not only the happy path.
 - Drop a requirement that does not trace back to the problem.
+- Specify only the current slice, but check it against the direction: do not require anything a later step would have to undo.
 - End with `## Limits`: what these requirements cannot guarantee, and why. Be honest here, this section matters most.
 
 Step 5 — Ready
