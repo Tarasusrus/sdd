@@ -1,4 +1,8 @@
-# SDD — Spec-Driven Development
+# Shapito
+
+**Circus-driven development.** *The circus leaves town. The spec stays.*
+
+A *shapito* (шапито) is a travelling circus tent: it goes up in any field, and SDD is meant to go up in any folder. Under the big top: a troupe of AI agents, a journal, and a grumpy Archivist. The method underneath is still SDD, Spec-Driven Development, and so is the name of this repo.
 
 Personal methodology for spec-driven AI development plus a public archive of sanitized examples.
 
