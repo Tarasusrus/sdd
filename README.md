@@ -10,7 +10,7 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 <img src="assets/archivist.svg" width="240" alt="Pixel art portrait of the Archivist: a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, sitting at an archive desk with an open ledger and a card box with a red flag">
 
-**The Archivist** is a grumpy house-spirit butler who watches over the journal and the documents. He checks every new revision, and looks for orphans and broken links. Passport fields, links to renamed files and formatting he fixes himself. When the meaning is in question, he raises a red flag and leaves the text to the agent. *Name to be decided. The role is still being designed.*
+**The Archivist** is a grumpy house-spirit butler who watches over the journal and the document passports. He cares about the card boxes, not about what the papers inside say. He checks that every document has a valid passport, looks for orphans and outdated inputs, and fixes the service fields himself. Everything else gets a red flag, and the agent takes it from there. *Name to be decided. The role is still being designed.*
 
 ---
 
