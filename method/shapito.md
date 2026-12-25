@@ -37,14 +37,14 @@ each with the answer you would assume. Then stop and wait. If the owner says "de
 
 Step 3 — Goal
 
-Create a `goal` document derived from the context, at most one page. The owner approves the boundaries together with the goal:
+Create a `goal` document derived from the context, at most one page.
 
 - `## Problem` — what hurts, for whom, how often
 - `## Outcome` — what will be true when it is solved, in words the owner can verify
-- `## Boundaries` — what the people or agents doing this work may change, run and send outside; anything not named is forbidden
 - `## Out of scope` — what belongs to later steps, so that this one does not get in their way
 - `## Assumptions` — everything you decided yourself
 
+Do not ask the owner about agent permissions, tools or access: they follow from the task and the role, and the factory derives them.
 Only the owner approves the goal. Never run `shapito approve` yourself. Show the goal, then stop and wait.
 
 Step 4 — Requirements

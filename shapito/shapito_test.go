@@ -86,7 +86,7 @@ func (e env) doc(kind, work, path, from, body string) string {
 }
 
 func (e env) goal() string {
-	id := e.doc("goal", "w", "goal.md", "", "## Problem\nx\n## Outcome\nx\n## Boundaries\nx\n## Out of scope\nx\n## Assumptions\nx\n")
+	id := e.doc("goal", "w", "goal.md", "", "## Problem\nx\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
 	e.ok("check", id)
 	e.ok("approve", id, "-rev", "2", "-as", "owner")
 	return id
@@ -95,7 +95,7 @@ func (e env) goal() string {
 func TestWholePath(t *testing.T) {
 	e := setup(t)
 	c := e.doc("context", "w", "context.md", "", "## Decided\nx\n## Rejected\nx\n## Direction\nx\n## Open\nx\n## Sources\nx\n")
-	g := e.doc("goal", "w", "goal.md", c+"@2", "## Problem\nx\n## Outcome\nx\n## Boundaries\nx\n## Out of scope\nx\n## Assumptions\nx\n")
+	g := e.doc("goal", "w", "goal.md", c+"@2", "## Problem\nx\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
 	e.ok("check")
 	e.want("context.md", "accepted")
 	e.want("goal.md", "waiting")
@@ -138,7 +138,7 @@ func TestEditNeedsCurrentBase(t *testing.T) {
 
 func TestAuthorCannotDecide(t *testing.T) {
 	e := setup(t)
-	id := e.doc("goal", "w", "goal.md", "", "## Problem\nx\n## Outcome\nx\n## Boundaries\nx\n## Out of scope\nx\n## Assumptions\nx\n")
+	id := e.doc("goal", "w", "goal.md", "", "## Problem\nx\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
 	e.ok("check")
 	e.fails("cannot decide", "approve", id, "-rev", "2", "-as", "agent")
 	e.fails("belongs to the tool", "approve", id, "-rev", "2", "-as", "shapito")
@@ -181,7 +181,7 @@ func TestStoredTextCannotBeSwapped(t *testing.T) {
 	e := setup(t)
 	id := e.goal()
 	_, d := e.state("goal.md")
-	e.write(".sdd/objects/"+d.Content, "## Problem\nother\n## Outcome\nx\n## Boundaries\nx\n## Out of scope\nx\n## Assumptions\nx\n")
+	e.write(".sdd/objects/"+d.Content, "## Problem\nother\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
 	e.fails("problems", "check", id)
 }
 
@@ -314,11 +314,4 @@ func TestWindowsLineEndings(t *testing.T) {
 	if e.read("goal.md") != want {
 		t.Fatal("line endings changed the document")
 	}
-}
-
-func TestGoalWithoutBoundariesIsNotOfferedForApproval(t *testing.T) {
-	e := setup(t)
-	id := e.doc("goal", "w", "goal.md", "", "## Problem\nx\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
-	e.fails("problems", "check", id)
-	e.fails("failed", "approve", id, "-rev", "2", "-as", "owner")
 }

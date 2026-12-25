@@ -16,7 +16,7 @@ var (
 
 var sections = map[string][]string{
 	"context": {"## Decided", "## Rejected", "## Direction", "## Open", "## Sources"},
-	"goal":    {"## Problem", "## Outcome", "## Boundaries", "## Out of scope", "## Assumptions"},
+	"goal":    {"## Problem", "## Outcome", "## Out of scope", "## Assumptions"},
 	"spec":    {"## Limits"},
 }
 
