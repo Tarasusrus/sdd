@@ -25,6 +25,7 @@ The core idea: a spec is intent that survives the conversation. The chat closes,
 This repo holds:
 
 - **`method/`** — the prompt pipeline that turns a raw idea into an executable plan
+- **`method/analyst.md`** — how the Scarecrow cuts a spec into tasks; the way of cutting is a separate file in `method/methodologies/`, Scrum by default
 - **`templates/`** — spec shapes for the four cases that actually show up
 - **`shapito/`** — the first working piece of the tool: document passports, the journal and the revision store ([details](shapito/README.md))
 - **`tools/`** — `sddlint.py`, a script that checks a `spec/` folder: IDs, coverage, cycles, stale evidence
