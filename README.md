@@ -14,7 +14,7 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 <img src="assets/archivist.svg" width="240" alt="Pixel art portrait of the Archivist: a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, sitting at an archive desk with an open ledger and a card box with a red flag">
 
-**Kontramarych, the Archivist** (from *kontramarka*, a free circus pass he will never give you) is a grumpy house-spirit butler who watches over the journal and the document passports. He cares about the card boxes, not about what the papers inside say. He checks that every document has a valid passport, looks for orphans and outdated inputs, and fixes the service fields himself. Everything else gets a red flag, and the agent takes it from there. *The role is still being designed.*
+**The Archivist** is a grumpy house-spirit butler who watches over the journal and the document passports. He cares about the card boxes, not about what the papers inside say. He checks that every document has a valid passport, looks for orphans and outdated inputs, and fixes the service fields himself. Everything else gets a red flag, and the agent takes it from there. *The role is still being designed.*
 
 ---
 
