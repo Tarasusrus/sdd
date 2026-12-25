@@ -1,3 +1,5 @@
+<img src="assets/banner.svg" width="100%" alt="Pixel art circus poster: the letters SHAPITO on coloured boards in front of striped tents and bunting. The Archivist, Daedalus and the Scarecrow peek out from behind the letters; a crow sits on the letter I">
+
 # Shapito
 
 **Circus-driven development.** *The circus leaves town. The spec stays.*
@@ -12,19 +14,24 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 ## Meet the crew
 
-<img src="assets/crew.svg" width="560" alt="Pixel art of two characters at one long desk. Left: the Archivist, a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, with an open ledger and a card box with a red flag. Right: the Scarecrow, with a burlap face, a stitched smile and a pointed blue hat, with a large sheet of paper and three small task cards">
+| <img src="assets/crew-archivist.svg" width="220" alt="Pixel art: the Archivist, a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, looks out of a red puppet booth"> | <img src="assets/crew-architect.svg" width="220" alt="Pixel art: Daedalus, a bearded Greek craftsman with feathered wings and a pencil behind his ear, looks out of a green puppet booth"> | <img src="assets/crew-analyst.svg" width="220" alt="Pixel art: the Scarecrow, with a burlap face, a stitched smile and a pointed blue hat, looks out of a blue puppet booth"> |
+|:---:|:---:|:---:|
+| **The Archivist** | **Daedalus**, the architect | **The Scarecrow**, the analyst |
 
 **The Archivist** is a grumpy house-spirit butler who watches over the journal and the document passports. He cares about the card boxes, not about what the papers inside say. He checks that every document has a valid passport, looks for orphans and outdated inputs, and fixes the service fields himself. Everything else gets a red flag, and the agent takes it from there. *The role is still being designed.*
 
-**The Scarecrow** is the analyst, borrowed from *The Wonderful Wizard of Oz*: he went looking for brains and did the thinking for everyone on the way. He takes a finished spec and cuts it into tasks, each small enough for one agent to finish in one go. When an agent hits a wall, the task comes back to him: he re-cuts the remaining work or sends a faulty requirement back to the spec. *The role is still being designed.*
+**Daedalus** is the architect. He built the Labyrinth so well that he barely got out of it himself, which makes him the right person to design a place no agent can wander out of. He designs one story at a time: the parts, the borders between them, and the thread that leads back. *The role is still being designed.*
 
----
+**The Scarecrow** is the analyst, borrowed from *The Wonderful Wizard of Oz*: he went looking for brains and did the thinking for everyone on the way. He takes a finished spec and cuts it into stories, and each story, once Daedalus has designed it, into tasks: one task, one agent, one sitting. When an agent hits a wall, the task comes back to him: he re-cuts the remaining work or sends a faulty requirement back to the spec. *The role is still being designed.*
+
+<img src="assets/bunting.svg" width="100%" alt="">
 
 The core idea: a spec is intent that survives the conversation. The chat closes, the channel scrolls, the author forgets. The spec stays. Code answers *how*, git answers *when*, the spec answers *why* — and *why* decays the fastest.
 
 This repo holds:
 
 - **`method/`** — the prompt pipeline that turns a raw idea into an executable plan
+- **`method/architect.md`** — how Daedalus designs the current story before it is cut into tasks
 - **`method/analyst.md`** — how the Scarecrow cuts a spec into tasks; the way of cutting is a separate file in `method/methodologies/`, Scrum by default
 - **`templates/`** — spec shapes for the four cases that actually show up
 - **`shapito/`** — the first working piece of the tool: document passports, the journal and the revision store ([details](shapito/README.md))
@@ -42,7 +49,7 @@ Rule of thumb: **if you'd be annoyed at the AI for misunderstanding, write a spe
 
 You don't have to decide by hand: start every task with `method/sdd.md` and it picks the route.
 
----
+<img src="assets/bunting.svg" width="100%" alt="">
 
 ## Entry point: `method/sdd.md`
 
@@ -98,7 +105,7 @@ Run each step as a slash command in your agent. Each step reads what the previou
 If `03-verification.md` reports blockers — fix the upstream doc, re-run.
 If `06-converge.md` reports gaps — they are appended to the plan as tasks, run `05` again.
 
----
+<img src="assets/bunting.svg" width="100%" alt="">
 
 ## Templates (`templates/`)
 
@@ -122,7 +129,7 @@ Real working specs — with business context, internal names, NDA material — l
 
 Each archived feature must include `retro.md`: what worked, what didn't, what to add to the templates. This is the feedback loop that keeps the method itself from rotting.
 
----
+<img src="assets/bunting.svg" width="100%" alt="">
 
 ## Model strategy
 
@@ -147,8 +154,12 @@ Works with any agent that reads files and follows instructions: Claude Code, Cur
 
 This repo is a personal pipeline, not a framework. If you want a packaged tool: GitHub **Spec Kit**, Fission AI **OpenSpec**, **BMAD-METHOD**, **GSD**, AWS **Kiro**. They solve overlapping problems with more tooling. The methodology here predates and post-dates whatever tool is current.
 
----
+<img src="assets/bunting.svg" width="100%" alt="">
 
 ## Contributing
 
 Improvements to `method/` and `templates/` welcome. Sanitized examples for `examples/` welcome. The private archive is private.
+
+<img src="assets/leaving.svg" width="100%" alt="Pixel art: at sunset the circus train rolls away with the folded tent. On the empty field a signed spec stays on its post, with a crow on top">
+
+<p align="center"><em>The circus leaves town. The spec stays.</em></p>

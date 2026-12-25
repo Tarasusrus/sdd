@@ -13,12 +13,11 @@ done by other agents. We work test-first.
 Order
 
 1. Read the whole specification, its goal and its context. Look at the code that already exists, to name real parts and real commands.
-2. Draw the system once for the epic: its parts and who talks to whom (C4 container level, Mermaid).
-   If no design exists yet, the parts are your working assumption: mark them so and leave the choice of technology to the task.
-3. Cut the epic into pieces by the methodology. Every criterion gets exactly one home piece: the one where it holds in full.
+2. Cut the epic into pieces by the methodology. Every criterion gets exactly one home piece: the one where it holds in full.
    If it must be respected earlier, list it in `keeps` of the earlier pieces.
-4. Pick the first piece. A path that works from end to end matters more than a small size. If several parts of the system take part in it, draw its sequence diagram (Mermaid).
-5. Cut only that piece into tasks. Later pieces wait: the code will have changed by then.
+3. Pick the first piece. A path that works from end to end matters more than a small size. Stop here: the architect designs this piece.
+4. When the design is ready, cut only that piece into tasks. Take the parts, contracts and decisions from the design. Its trials become tasks too,
+   before the tasks that stand on them. If the design is missing something, ask the architect, do not decide for them. Later pieces wait: the code will have changed by then.
 
 A task
 
@@ -39,6 +38,7 @@ is corrected first, then you cut the affected part again. The rest waits until i
 Output
 
 - `plan.json`: {"stories":[{"id","title","why","criteria":[...],"keeps":[...]}], "first_story":"id", "tasks":[...], "spec_problems":[{"criterion","problem","blocks"}]}
-- `views.md`: the diagrams, each with one line on what it settles.
+
+Before the design exists, `tasks` is empty.
 
 Write in the language of the specification, briefly.
