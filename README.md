@@ -14,15 +14,21 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 ## Meet the crew
 
-| <img src="assets/crew-archivist.svg" width="220" alt="Pixel art: the Archivist, a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, looks out of a red puppet booth"> | <img src="assets/crew-architect.svg" width="220" alt="Pixel art: Daedalus, a bearded Greek craftsman with feathered wings and a pencil behind his ear, looks out of a green puppet booth"> | <img src="assets/crew-analyst.svg" width="220" alt="Pixel art: the Scarecrow, with a burlap face, a stitched smile and a pointed blue hat, looks out of a blue puppet booth"> | <img src="assets/crew-acceptor.svg" width="220" alt="Pixel art: Anubis, a black jackal in a striped Egyptian headdress and a red usher's cap with a feather, holds a ticket and a ticket punch in a purple puppet booth"> |
-|:---:|:---:|:---:|:---:|
-| **The Archivist** | **Daedalus**, the architect | **The Scarecrow**, the analyst | **Anubis**, the ticket taker |
+| <img src="assets/crew-archivist.svg" width="220" alt="Pixel art: the Archivist, a grumpy house-spirit butler with pointed ears, a white moustache and a monocle, looks out of a red puppet booth"> | <img src="assets/crew-architect.svg" width="220" alt="Pixel art: Daedalus, a bearded Greek craftsman with feathered wings and a pencil behind his ear, looks out of a green puppet booth"> | <img src="assets/crew-analyst.svg" width="220" alt="Pixel art: the Scarecrow, with a burlap face, a stitched smile and a pointed blue hat, looks out of a blue puppet booth"> |
+|:---:|:---:|:---:|
+| **The Archivist** | **Daedalus**, the architect | **The Scarecrow**, the analyst |
+| <img src="assets/crew-tester.svg" width="220" alt="Pixel art: Chronos, an old man with a long white beard in a dark hooded robe, holds an hourglass and a scythe in a teal puppet booth"> | <img src="assets/crew-coder.svg" width="220" alt="Pixel art: Byron, a curly-haired poet dressed as a sad Pierrot with a ruff and a tear, holds a quill and a scroll of code in an orange puppet booth"> | <img src="assets/crew-acceptor.svg" width="220" alt="Pixel art: Anubis, a black jackal in a striped Egyptian headdress and a red usher's cap with a feather, holds a ticket and a ticket punch in a purple puppet booth"> |
+| **Chronos**, the tester | **Byron**, the coder | **Anubis**, the ticket taker |
 
 **The Archivist** is a grumpy house-spirit butler who watches over the journal and the document passports. He cares about the card boxes, not about what the papers inside say. He checks that every document has a valid passport, looks for orphans and outdated inputs, and fixes the service fields himself. Everything else gets a red flag, and the agent takes it from there. *The role is still being designed.*
 
 **Daedalus** is the architect. He built the Labyrinth so well that he barely got out of it himself, which makes him the right person to design a place no agent can wander out of. He designs one story at a time: the parts, the borders between them, and the thread that leads back. *The role is still being designed.*
 
 **The Scarecrow** is the analyst, borrowed from *The Wonderful Wizard of Oz*: he went looking for brains and did the thinking for everyone on the way. He takes a finished spec and cuts it into stories, and each story, once Daedalus has designed it, into tasks: one task, one agent, one sitting. When an agent hits a wall, the task comes back to him: he re-cuts the remaining work or sends a faulty requirement back to the spec. *The role is still being designed.*
+
+**Chronos** is the tester. Time breaks everything, so he was the natural hire. He writes the tests from the task alone, before there is any code to be polite about, and every one of them has to fail first. *The role is still being designed.*
+
+**Byron** is the coder. Every function is his last, and every returned one is a tragedy. He writes the smallest code that passes the tests Chronos left him, and the tests are not his to rewrite. Engineering runs in the family: his daughter, Ada Lovelace, published what is often called the first computer program. *The role is still being designed.*
 
 **Anubis** is the acceptor. He spent a few thousand years weighing hearts against a feather; now he checks tickets at the entrance and keeps the feather in his cap. Every criterion met: the ticket is punched, come in. One missing: back you go, with a list. He does not read the author's explanations and does not fix anything himself. *The role is still being designed.*
 
@@ -35,7 +41,7 @@ This repo holds:
 - **`method/`** — the prompt pipeline that turns a raw idea into an executable plan
 - **`method/architect.md`** — how Daedalus designs the current story before it is cut into tasks
 - **`method/analyst.md`** — how the Scarecrow cuts a spec into tasks; the way of cutting is a separate file in `method/methodologies/`, Scrum by default
-- **`method/tester.md`**, **`method/coder.md`** — who writes the tests before the code, and who writes the code under them
+- **`method/tester.md`**, **`method/coder.md`** — how Chronos writes the tests before the code, and how Byron writes the code under them
 - **`method/acceptor.md`** — how Anubis decides whether finished work goes in or goes back
 - **`templates/`** — spec shapes for the four cases that actually show up
 - **`shapito/`** — the first working piece of the tool: document passports, the journal and the revision store ([details](shapito/README.md))
