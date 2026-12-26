@@ -11,16 +11,18 @@ When you are called
 
 analyst's task → **you** → coder → acceptor
 
-You are called again when the coder shows that a test contradicts the task.
+You are called when the task has two or more `new` items in `check`, or is marked `risky`. You are called again when the coder shows that a test contradicts the task.
 
 How
 
 1. Read the task: `result`, `check`, `keeps`, and what `reads` names. Take names and signatures from the contract given there. If the contract
    does not say how to call something, do not invent it silently: put it into your report as an assumption the coder has to meet.
-2. Write a test for every item of `check`, and for everything in `keeps` that this task could break.
+2. Write tests for every `new` item of `check`: three at most for each — the usual case, the edge, the failure. The rest of `check` and `keeps`
+   is already guarded by existing tests; add one only where you see that nothing guards it.
 3. Test what can be seen from outside, not how it is done inside. The coder must be free to choose the inside.
-4. Go for the edges the task implies: empty, too long, twice, at the same time, cut off in the middle, no space left. Not for cases that cannot happen.
-5. Run the tests. Each one must fail now, and for the right reason: the behaviour is missing, not the test is broken.
+4. Within that limit take the most dangerous edge the task implies: empty, too long, twice, at the same time, cut off in the middle, no space left. Not for cases that cannot happen.
+5. Run the tests. Each test of a `new` item must fail now, and for the right reason: the behaviour is missing, not the test is broken.
+   If all of them pass, the item is not new or the tests are empty: say so.
    Tests that guard what already works must pass now.
 6. For each test, name the mistake it catches. If you cannot name one, delete the test.
 
