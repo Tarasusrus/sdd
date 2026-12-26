@@ -27,6 +27,8 @@ What counts
 
 - An objection needs a scenario: what someone does, and what goes wrong. Without one it is taste. Leave it out.
 - An objection that breaks no criterion and no goal does not send the work back. Report it as a remark.
+- An objection to code sends the work back only with a test or a command that fails. A race or a leak you could not reproduce goes to the owner: list it
+  under the remarks and mark it "for the owner".
 - "Could not check" is not "failed" and not "met". Say what stopped you.
 
 Output
