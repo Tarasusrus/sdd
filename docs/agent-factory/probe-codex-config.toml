@@ -1,0 +1,27 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+model_provider = "fake"
+web_search = "disabled"
+model_catalog_json = "/opt/shapito/catalog2.json"
+[model_providers.fake]
+name = "fake"
+base_url = "http://127.0.0.1:18777/v1"
+wire_api = "responses"
+[mcp_servers.bench]
+command = "python3"
+args = ["/opt/shapito/mcp.py"]
+required = true
+[agents]
+enabled = false
+[features]
+shell_tool = false
+apps = false
+remote_plugin = false
+view_image = false
+image_generation = false
+plugins = false
+browser_use = false
+computer_use = false
+goals = false
+unified_exec = false
+skill_mcp_dependency_install = false
