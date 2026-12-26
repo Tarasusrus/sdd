@@ -44,7 +44,7 @@ This repo holds:
 - **`method/tester.md`**, **`method/coder.md`** — how Chronos writes the tests before the code, and how Byron writes the code under them
 - **`method/acceptor.md`** — how Anubis decides whether finished work goes in or goes back
 - **`templates/`** — spec shapes for the four cases that actually show up
-- **`shapito/`** — the first working piece of the tool: document passports, the journal and the revision store ([details](shapito/README.md))
+- **`shapito/`** — the first working piece of the tool: document passports, the journal, the revision store and the factory's event log ([details](shapito/README.md))
 - **`tools/`** — `sddlint.py`, a script that checks a `spec/` folder: IDs, coverage, cycles, stale evidence
 - **`examples/`** — sanitized, real artifacts (private archive lives in `sdd-archive`)
 - **`INDEX.md`** — index of archived specs

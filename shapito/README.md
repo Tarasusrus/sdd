@@ -9,6 +9,8 @@ It keeps documents with passports, an append-only journal and the text of every 
 cd shapito && go build -o ~/.local/bin/shapito .
 ```
 
+`record/` is the first package of the agent factory: the only way into its event log and decisions. No command uses it yet.
+
 Known limit: an edited or damaged journal line is noticed, a line deleted as a whole is not. Linking lines into a chain would
 catch that, but would break merging parallel branches.
 
