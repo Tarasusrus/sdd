@@ -35,6 +35,7 @@ This repo holds:
 - **`method/`** — the prompt pipeline that turns a raw idea into an executable plan
 - **`method/architect.md`** — how Daedalus designs the current story before it is cut into tasks
 - **`method/analyst.md`** — how the Scarecrow cuts a spec into tasks; the way of cutting is a separate file in `method/methodologies/`, Scrum by default
+- **`method/tester.md`**, **`method/coder.md`** — who writes the tests before the code, and who writes the code under them
 - **`method/acceptor.md`** — how Anubis decides whether finished work goes in or goes back
 - **`templates/`** — spec shapes for the four cases that actually show up
 - **`shapito/`** — the first working piece of the tool: document passports, the journal and the revision store ([details](shapito/README.md))

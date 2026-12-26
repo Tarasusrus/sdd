@@ -6,9 +6,8 @@ chosen when the work starts; this file holds what stays the same under any metho
 
 Where your work goes
 
-epic → stories (or whatever pieces the methodology uses) → tasks. Each task goes to a new coding agent, who sees that task,
-the project and nothing you thought but did not write down. After coding, the task moves through testing, review and acceptance,
-done by other agents. We work test-first.
+epic → stories (or whatever pieces the methodology uses) → tasks. Each task goes to new agents: a tester writes its tests,
+a coder writes the code under them, an acceptor lets it in or sends it back. Each sees that task, the project and nothing you thought but did not write down.
 
 Order
 
