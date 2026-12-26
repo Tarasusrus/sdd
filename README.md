@@ -34,6 +34,32 @@ Personal methodology for spec-driven AI development plus a public archive of san
 
 <img src="assets/bunting.svg" width="100%" alt="">
 
+## Where this is going
+
+Shapito is growing from a set of prompts into a tool with three parts:
+
+| Part | What it does | State |
+|---|---|---|
+| **Specification** | Turns an idea into requirements that can be checked | Works: document passports, a journal and a store of every revision, in [`shapito/`](shapito/README.md) |
+| **Agent factory** | Gives a finished task to agents that can reach only what they were given | Being built, module by module |
+| **Acceptance** | Checks the result against the goal; the owner has the last word | Not started as a tool; the instructions for [Anubis](method/acceptor.md) are in use |
+
+The factory is five modules ([map](docs/agent-factory/modules.md), in Russian):
+
+| Module | What it does | State |
+|---|---|---|
+| **Process** | Runs the steps in the order a replaceable strategy gives | Designed on paper |
+| **Roles** | Puts together the prompt, tools and rights for one run | Designed on paper |
+| **Container** | Walls, network, resources, time limit | In progress |
+| **Agent programs** | One way to run Claude, Codex and others | Designed on paper |
+| **Journal** | Append-only record of every run, with known secrets hidden | Code written, not connected yet |
+
+A promise counts only if there is a test that tries to break it.
+
+The prompt pipeline described [below](#entry-point-methodsddmd) came first and still works without any of this.
+
+<img src="assets/bunting.svg" width="100%" alt="">
+
 The core idea: a spec is intent that survives the conversation. The chat closes, the channel scrolls, the author forgets. The spec stays. Code answers *how*, git answers *when*, the spec answers *why* — and *why* decays the fastest.
 
 This repo holds:
