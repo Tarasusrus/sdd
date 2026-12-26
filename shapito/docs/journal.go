@@ -1,4 +1,4 @@
-package main
+package docs
 
 import (
 	"bytes"
@@ -13,8 +13,8 @@ import (
 	"time"
 )
 
-// Event is one journal line. Sum covers every other field.
-type Event struct {
+// event is one journal line. Sum covers every other field.
+type event struct {
 	Time    string    `json:"time"`
 	Type    string    `json:"type"`
 	Actor   string    `json:"actor"`
@@ -23,7 +23,7 @@ type Event struct {
 	Rev     int       `json:"revision,omitempty"`
 	Path    string    `json:"path,omitempty"`
 	Content string    `json:"content,omitempty"`
-	Pass    *Passport `json:"passport,omitempty"`
+	Pass    *passport `json:"passport,omitempty"`
 	OK      *bool     `json:"ok,omitempty"`
 	Notes   []string  `json:"notes,omitempty"`
 	Sum     string    `json:"sum"`
@@ -34,7 +34,7 @@ func digest(b []byte) string {
 	return hex.EncodeToString(h[:])
 }
 
-func (e Event) digest() string {
+func (e event) digest() string {
 	e.Sum = ""
 	b, _ := json.Marshal(e)
 	return digest(b)
@@ -44,12 +44,30 @@ func (e Event) digest() string {
 type Project struct {
 	root   string
 	lock   *os.File
-	events []Event
+	events []event
 }
 
 func (p *Project) journal() string { return filepath.Join(p.root, ".sdd", "journal.jsonl") }
 
-func openProject(start string) (*Project, error) {
+// Init starts an empty journal in dir and says where it is.
+func Init(dir string) error {
+	j := filepath.Join(dir, ".sdd", "journal.jsonl")
+	if err := os.MkdirAll(filepath.Join(dir, ".sdd", "objects"), 0o755); err != nil {
+		return err
+	}
+	f, err := os.OpenFile(j, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
+	if errors.Is(err, os.ErrExist) {
+		return errors.New("already initialised")
+	}
+	if err != nil {
+		return err
+	}
+	fmt.Println("created", j)
+	return f.Close()
+}
+
+// Open finds the project in start or above it and locks it until Close.
+func Open(start string) (*Project, error) {
 	dir, err := filepath.Abs(start)
 	if err != nil {
 		return nil, err
@@ -73,13 +91,17 @@ func openProject(start string) (*Project, error) {
 		return nil, err
 	}
 	if err := p.load(); err != nil {
-		p.close()
+		p.Close()
 		return nil, err
 	}
 	return p, nil
 }
 
-func (p *Project) close() { p.lock.Close() }
+// Close releases the project lock.
+func (p *Project) Close() { p.lock.Close() }
+
+// Root is the absolute path of the project folder.
+func (p *Project) Root() string { return p.root }
 
 // load reads the journal. A last line cut off mid-write is dropped; damage
 // anywhere else is an error, because history must not change.
@@ -91,7 +113,7 @@ func (p *Project) load() error {
 	good := 0
 	for n := 1; good < len(raw); n++ {
 		line, _, complete := bytes.Cut(raw[good:], []byte("\n"))
-		var e Event
+		var e event
 		bad := json.Unmarshal(line, &e) != nil || e.Sum != e.digest()
 		if !complete {
 			if bad {
@@ -115,7 +137,7 @@ func (p *Project) load() error {
 	return nil
 }
 
-func (p *Project) append(e Event) error {
+func (p *Project) append(e event) error {
 	if e.Time == "" {
 		e.Time = now()
 	}

@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/Tarasusrus/sdd/shapito/docs"
 )
 
 const usage = `shapito init
@@ -61,7 +63,7 @@ func run(args []string, dir string) error {
 		return fmt.Errorf("unexpected argument %q", fs.Arg(0))
 	}
 	if cmd == "init" {
-		return initProject(dir)
+		return docs.Init(dir)
 	}
 	actor := *as
 	if actor == "" {
@@ -70,31 +72,31 @@ func run(args []string, dir string) error {
 			return errors.New("say who decides: -as NAME")
 		}
 	}
-	if actor == toolActor {
-		return fmt.Errorf("the name %q belongs to the tool", toolActor)
+	if actor == docs.ToolActor {
+		return fmt.Errorf("the name %q belongs to the tool", docs.ToolActor)
 	}
-	p, err := openProject(dir)
+	p, err := docs.Open(dir)
 	if err != nil {
 		return err
 	}
-	defer p.close()
+	defer p.Close()
 	switch cmd {
 	case "new":
 		full, err := filepath.Abs(filepath.Join(dir, *path))
 		if err != nil {
 			return err
 		}
-		rel, err := filepath.Rel(p.root, full)
+		rel, err := filepath.Rel(p.Root(), full)
 		if err != nil {
 			return err
 		}
-		d, err := p.create(*kind, *work, rel, splitRefs(*from), actor)
+		d, err := p.Create(*kind, *work, rel, docs.SplitRefs(*from), actor)
 		if err != nil {
 			return err
 		}
 		fmt.Printf("%s@1 %s\n", d.ID, d.Path)
 	case "revise":
-		d, err := p.revise(arg, *base, *change, actor)
+		d, err := p.Revise(arg, *base, *change, actor)
 		if err != nil {
 			return err
 		}
@@ -102,19 +104,18 @@ func run(args []string, dir string) error {
 	case "check":
 		return checkAll(p, arg)
 	case "approve":
-		return p.decide(arg, *rev, true, *reason, actor)
+		return p.Decide(arg, *rev, true, *reason, actor)
 	case "reject":
 		if *reason == "" {
 			return errors.New("-reason is required")
 		}
-		return p.decide(arg, *rev, false, *reason, actor)
+		return p.Decide(arg, *rev, false, *reason, actor)
 	case "status":
-		list, _ := p.docs()
-		for _, d := range list {
-			fmt.Printf("%-9s  %s@%d  %s  %s\n", p.state(d), d.ID, d.Rev, d.WorkID, d.Path)
+		for _, d := range p.Docs() {
+			fmt.Printf("%-9s  %s@%d  %s  %s\n", p.State(d), d.ID, d.Rev, d.WorkID, d.Path)
 		}
 	case "ready":
-		if problems := p.ready(arg); len(problems) > 0 {
+		if problems := p.Ready(arg); len(problems) > 0 {
 			return errors.New("not ready:\n  " + strings.Join(problems, "\n  "))
 		}
 		fmt.Println("ready for part two")
@@ -124,18 +125,18 @@ func run(args []string, dir string) error {
 	return nil
 }
 
-func checkAll(p *Project, id string) error {
-	list, _ := p.docs()
+func checkAll(p *docs.Project, id string) error {
+	list := p.Docs()
 	if id != "" {
-		d, err := p.doc(id)
+		d, err := p.Doc(id)
 		if err != nil {
 			return err
 		}
-		list = []*Doc{d}
+		list = []*docs.Doc{d}
 	}
 	failed := 0
 	for _, d := range list {
-		notes, err := p.check(d)
+		notes, err := p.Check(d)
 		if err != nil {
 			return err
 		}
@@ -151,20 +152,4 @@ func checkAll(p *Project, id string) error {
 	}
 	fmt.Println("ok")
 	return nil
-}
-
-func initProject(dir string) error {
-	j := filepath.Join(dir, ".sdd", "journal.jsonl")
-	if err := os.MkdirAll(filepath.Join(dir, ".sdd", "objects"), 0o755); err != nil {
-		return err
-	}
-	f, err := os.OpenFile(j, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
-	if errors.Is(err, os.ErrExist) {
-		return errors.New("already initialised")
-	}
-	if err != nil {
-		return err
-	}
-	fmt.Println("created", j)
-	return f.Close()
 }

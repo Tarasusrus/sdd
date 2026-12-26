@@ -1,4 +1,4 @@
-package main
+package docs
 
 import (
 	"fmt"
@@ -20,9 +20,9 @@ var sections = map[string][]string{
 	"spec":    {"## Limits"},
 }
 
-// check verifies the recorded revision, repairs service fields of the passport
+// Check verifies the recorded revision, repairs service fields of the passport
 // and accepts working documents that need no separate approval.
-func (p *Project) check(d *Doc) ([]string, error) {
+func (p *Project) Check(d *Doc) ([]string, error) {
 	got, body, err := p.repair(d)
 	if os.IsNotExist(err) {
 		return []string{"the file is missing: " + d.Path}, nil
@@ -30,10 +30,10 @@ func (p *Project) check(d *Doc) ([]string, error) {
 	if err != nil {
 		return []string{err.Error()}, nil
 	}
-	if digest(body) != d.Content || !slices.Equal(got.From, d.From) {
+	if digest(body) != d.content || !slices.Equal(got.From, d.From) {
 		return []string{fmt.Sprintf("the file has unrecorded edits: run `shapito revise %s -base %d`", d.ID, d.Rev)}, nil
 	}
-	text, err := p.text(d.Content)
+	text, err := p.text(d.content)
 	if err != nil {
 		return []string{err.Error()}, nil
 	}
@@ -45,13 +45,13 @@ func (p *Project) check(d *Doc) ([]string, error) {
 		notes = append(notes, "derived_from must include an approved goal of this work")
 	}
 	ok := len(notes) == 0
-	if d.Checked == nil || !slices.Equal(d.Checked.Notes, notes) {
-		if err := p.append(Event{Type: "checked", Actor: toolActor, WorkID: d.WorkID, ID: d.ID, Rev: d.Rev, Content: d.Content, OK: &ok, Notes: notes}); err != nil {
+	if d.checked == nil || !slices.Equal(d.checked.Notes, notes) {
+		if err := p.append(event{Type: "checked", Actor: ToolActor, WorkID: d.WorkID, ID: d.ID, Rev: d.Rev, Content: d.content, OK: &ok, Notes: notes}); err != nil {
 			return nil, err
 		}
 	}
-	if ok && d.Decision == nil && !p.needsApproval(d) {
-		return nil, p.append(Event{Type: "decided", Actor: toolActor, WorkID: d.WorkID, ID: d.ID, Rev: d.Rev, Content: d.Content, OK: &ok})
+	if ok && d.decision == nil && !p.needsApproval(d) {
+		return nil, p.append(event{Type: "decided", Actor: ToolActor, WorkID: d.WorkID, ID: d.ID, Rev: d.Rev, Content: d.content, OK: &ok})
 	}
 	return notes, nil
 }
@@ -64,7 +64,7 @@ func (p *Project) needsApproval(d *Doc) bool {
 	}
 	for _, r := range d.From {
 		id, _, _ := parseRef(r)
-		if in, err := p.doc(id); err == nil && in.WorkID == "project" && in.Kind == d.Kind {
+		if in, err := p.Doc(id); err == nil && in.WorkID == "project" && in.Kind == d.Kind {
 			return true
 		}
 	}
@@ -74,7 +74,7 @@ func (p *Project) needsApproval(d *Doc) bool {
 func (p *Project) fromAcceptedGoal(d *Doc) bool {
 	for _, r := range d.From {
 		id, rev, _ := parseRef(r)
-		if g, err := p.doc(id); err == nil && g.Kind == "goal" && g.WorkID == d.WorkID && g.Rev == rev && g.accepted() {
+		if g, err := p.Doc(id); err == nil && g.Kind == "goal" && g.WorkID == d.WorkID && g.Rev == rev && g.accepted() {
 			return true
 		}
 	}
@@ -152,8 +152,8 @@ func checkRequirements(text string) []string {
 	return notes
 }
 
-// ready tells whether the work can be handed to part two.
-func (p *Project) ready(work string) []string {
+// Ready tells whether the work can be handed to part two.
+func (p *Project) Ready(work string) []string {
 	var problems []string
 	list, _ := p.docs()
 	found := map[string]bool{}
@@ -161,13 +161,13 @@ func (p *Project) ready(work string) []string {
 		if d.WorkID != work {
 			continue
 		}
-		if s := p.state(d); s != "accepted" {
+		if s := p.State(d); s != "accepted" {
 			problems = append(problems, fmt.Sprintf("%s (%s) is %s", d.ID, d.Path, s))
 			continue
 		}
 		for _, r := range d.From {
 			id, _, _ := parseRef(r)
-			if in, err := p.doc(id); err != nil || !in.accepted() {
+			if in, err := p.Doc(id); err != nil || !in.accepted() {
 				problems = append(problems, fmt.Sprintf("%s relies on %s, which is not accepted", d.ID, r))
 			}
 		}

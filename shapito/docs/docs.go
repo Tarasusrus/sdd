@@ -1,4 +1,6 @@
-package main
+// Package docs keeps documents with passports, their append-only journal and
+// the text of every revision. It knows nothing about the rest of Shapito.
+package docs
 
 import (
 	"bytes"
@@ -11,19 +13,26 @@ import (
 	"strings"
 )
 
-const toolActor = "shapito"
+// ToolActor signs what the tool does by itself; no person may use this name.
+const ToolActor = "shapito"
 
 // Doc is computed from the journal and never stored.
 type Doc struct {
-	Passport
+	passport
 	Path     string
-	Content  string
-	Author   string // who released the current revision
-	Checked  *Event // last check of the current revision
-	Decision *Event // last decision on the current revision
+	content  string
+	author   string // who released the current revision
+	checked  *event // last check of the current revision
+	decision *event // last decision on the current revision
 }
 
-func (d *Doc) accepted() bool { return d.Decision != nil && *d.Decision.OK }
+func (d *Doc) accepted() bool { return d.decision != nil && *d.decision.OK }
+
+// Docs lists the documents in the order of their creation.
+func (p *Project) Docs() []*Doc {
+	list, _ := p.docs()
+	return list
+}
 
 func (p *Project) docs() ([]*Doc, map[string]*Doc) {
 	var list []*Doc
@@ -36,26 +45,27 @@ func (p *Project) docs() ([]*Doc, map[string]*Doc) {
 		}
 		switch e.Type {
 		case "created":
-			d = &Doc{Passport: *e.Pass, Path: e.Path, Content: e.Content, Author: e.Actor}
+			d = &Doc{passport: *e.Pass, Path: e.Path, content: e.Content, author: e.Actor}
 			byID[e.ID] = d
 			list = append(list, d)
 		case "revised":
-			d.Passport, d.Content, d.Author = *e.Pass, e.Content, e.Actor
-			d.Checked, d.Decision = nil, nil
+			d.passport, d.content, d.author = *e.Pass, e.Content, e.Actor
+			d.checked, d.decision = nil, nil
 		case "checked":
-			if e.Rev == d.Rev && e.Content == d.Content {
-				d.Checked = e
+			if e.Rev == d.Rev && e.Content == d.content {
+				d.checked = e
 			}
 		case "decided":
-			if e.Rev == d.Rev && e.Content == d.Content {
-				d.Decision = e
+			if e.Rev == d.Rev && e.Content == d.content {
+				d.decision = e
 			}
 		}
 	}
 	return list, byID
 }
 
-func (p *Project) doc(id string) (*Doc, error) {
+// Doc finds a document by its id.
+func (p *Project) Doc(id string) (*Doc, error) {
 	_, byID := p.docs()
 	if d := byID[id]; d != nil {
 		return d, nil
@@ -63,21 +73,21 @@ func (p *Project) doc(id string) (*Doc, error) {
 	return nil, fmt.Errorf("no document %s in the journal", id)
 }
 
-func (p *Project) file(d *Doc) (Passport, []byte, error) {
+func (p *Project) file(d *Doc) (passport, []byte, error) {
 	raw, err := os.ReadFile(filepath.Join(p.root, d.Path))
 	if err != nil {
-		return Passport{}, nil, err
+		return passport{}, nil, err
 	}
 	return parse(raw)
 }
 
 // repair puts service fields back as the journal has them. The text and
 // derived_from belong to the author and stay as they are in the file.
-func (p *Project) repair(d *Doc) (Passport, []byte, error) {
+func (p *Project) repair(d *Doc) (passport, []byte, error) {
 	full := filepath.Join(p.root, d.Path)
 	raw, err := os.ReadFile(full)
 	if err != nil {
-		return Passport{}, nil, err
+		return passport{}, nil, err
 	}
 	got, body, err := parse(raw)
 	if err != nil {
@@ -85,18 +95,20 @@ func (p *Project) repair(d *Doc) (Passport, []byte, error) {
 		if bytes.HasPrefix(raw, []byte("---")) {
 			return got, body, fmt.Errorf("%s: %w; fix it by hand or remove the whole passport", d.Path, err)
 		}
-		got = d.Passport
+		got = d.passport
 	} else if got.ID != d.ID {
-		if other, err := p.doc(got.ID); err == nil {
+		if other, err := p.Doc(got.ID); err == nil {
 			return got, body, fmt.Errorf("%s holds the content of %s, expected %s", d.Path, other.ID, d.ID)
 		}
 	}
-	want := d.Passport
+	want := d.passport
 	want.From = got.From
 	if fixed := want.render(body); string(fixed) != string(raw) {
 		if err := writeFile(full, fixed); err != nil {
 			return got, body, err
 		}
+		// Printed here and not by the command: the message must appear even if
+		// a later step fails, as it did before the package was split off.
 		fmt.Printf("%s: passport restored from the journal\n", d.ID)
 	}
 	return want, body, nil
@@ -104,7 +116,9 @@ func (p *Project) repair(d *Doc) (Passport, []byte, error) {
 
 var workRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 
-func (p *Project) create(kind, work, path string, from []string, actor string) (*Doc, error) {
+// Create registers a new document and writes its file. The path is relative
+// to the project root.
+func (p *Project) Create(kind, work, path string, from []string, actor string) (*Doc, error) {
 	if !kinds[kind] {
 		return nil, fmt.Errorf("unknown kind %q", kind)
 	}
@@ -135,7 +149,7 @@ func (p *Project) create(kind, work, path string, from []string, actor string) (
 		t = now()
 		id = makeID(kind, work, t, path)
 	}
-	pass := Passport{Schema: 1, ID: id, Kind: kind, WorkID: work, Rev: 1, Created: t, Updated: t, From: from}
+	pass := passport{Schema: 1, ID: id, Kind: kind, WorkID: work, Rev: 1, Created: t, Updated: t, From: from}
 	sum, err := p.store(nil)
 	if err != nil {
 		return nil, err
@@ -145,11 +159,11 @@ func (p *Project) create(kind, work, path string, from []string, actor string) (
 	if err := writeFile(full, pass.render(nil)); err != nil {
 		return nil, err
 	}
-	if err := p.append(Event{Time: t, Type: "created", Actor: actor, WorkID: work, ID: id, Rev: 1, Path: path, Content: sum, Pass: &pass}); err != nil {
+	if err := p.append(event{Time: t, Type: "created", Actor: actor, WorkID: work, ID: id, Rev: 1, Path: path, Content: sum, Pass: &pass}); err != nil {
 		os.Remove(full)
 		return nil, err
 	}
-	return &Doc{Passport: pass, Path: path}, nil
+	return &Doc{passport: pass, Path: path}, nil
 }
 
 func (p *Project) refsExist(refs []string) error {
@@ -158,7 +172,7 @@ func (p *Project) refsExist(refs []string) error {
 		if err != nil {
 			return err
 		}
-		d, err := p.doc(id)
+		d, err := p.Doc(id)
 		if err != nil {
 			return err
 		}
@@ -169,10 +183,10 @@ func (p *Project) refsExist(refs []string) error {
 	return nil
 }
 
-// revise turns the working copy into a new revision. The base revision is
+// Revise turns the working copy into a new revision. The base revision is
 // mandatory: this is what stops one edit from silently overwriting another.
-func (p *Project) revise(id string, base int, change, actor string) (*Doc, error) {
-	d, err := p.doc(id)
+func (p *Project) Revise(id string, base int, change, actor string) (*Doc, error) {
+	d, err := p.Doc(id)
 	if err != nil {
 		return nil, err
 	}
@@ -183,7 +197,7 @@ func (p *Project) revise(id string, base int, change, actor string) (*Doc, error
 	if err != nil {
 		return nil, err
 	}
-	if digest(body) == d.Content && slices.Equal(got.From, d.From) {
+	if digest(body) == d.content && slices.Equal(got.From, d.From) {
 		return nil, errors.New("nothing changed since the current revision")
 	}
 	if err := p.refsExist(got.From); err != nil {
@@ -200,27 +214,27 @@ func (p *Project) revise(id string, base int, change, actor string) (*Doc, error
 	if err != nil {
 		return nil, err
 	}
-	pass := d.Passport
+	pass := d.passport
 	pass.Rev, pass.Updated, pass.From = d.Rev+1, now(), got.From
-	if err := p.append(Event{Time: pass.Updated, Type: "revised", Actor: actor, WorkID: d.WorkID, ID: id, Rev: pass.Rev, Content: sum, Pass: &pass, Notes: notes}); err != nil {
+	if err := p.append(event{Time: pass.Updated, Type: "revised", Actor: actor, WorkID: d.WorkID, ID: id, Rev: pass.Rev, Content: sum, Pass: &pass, Notes: notes}); err != nil {
 		return nil, err
 	}
-	return &Doc{Passport: pass, Path: d.Path}, writeFile(filepath.Join(p.root, d.Path), pass.render(body))
+	return &Doc{passport: pass, Path: d.Path}, writeFile(filepath.Join(p.root, d.Path), pass.render(body))
 }
 
 func (p *Project) everAccepted(id string) bool {
-	return slices.ContainsFunc(p.events, func(e Event) bool { return e.ID == id && e.Type == "decided" && *e.OK })
+	return slices.ContainsFunc(p.events, func(e event) bool { return e.ID == id && e.Type == "decided" && *e.OK })
 }
 
 func (p *Project) changeAllowed(d *Doc, change string) error {
 	if change == "" {
 		return fmt.Errorf("%s is shared: write a change document derived from %s@%d, get it approved, then pass -change ID", d.ID, d.ID, d.Rev)
 	}
-	c, err := p.doc(change)
+	c, err := p.Doc(change)
 	if err != nil {
 		return err
 	}
-	if !c.accepted() || c.Decision.Actor == toolActor {
+	if !c.accepted() || c.decision.Actor == ToolActor {
 		return fmt.Errorf("change %s is not approved by anyone", change)
 	}
 	if !slices.Contains(c.From, fmt.Sprintf("%s@%d", d.ID, d.Rev)) {
@@ -229,19 +243,20 @@ func (p *Project) changeAllowed(d *Doc, change string) error {
 	return nil
 }
 
-func (p *Project) decide(id string, rev int, ok bool, reason, actor string) error {
-	d, err := p.doc(id)
+// Decide approves (ok) or rejects the current revision of a document.
+func (p *Project) Decide(id string, rev int, ok bool, reason, actor string) error {
+	d, err := p.Doc(id)
 	if err != nil {
 		return err
 	}
 	if rev != d.Rev {
 		return fmt.Errorf("%s is at revision %d, not %d", id, d.Rev, rev)
 	}
-	if actor == d.Author {
+	if actor == d.author {
 		return fmt.Errorf("%s released this revision and cannot decide on it", actor)
 	}
 	if ok {
-		if s := p.state(d); s != "waiting" && s != "accepted" {
+		if s := p.State(d); s != "waiting" && s != "accepted" {
 			return fmt.Errorf("%s@%d is %s: only a checked, unchanged revision can be approved", id, rev, s)
 		}
 	}
@@ -249,7 +264,7 @@ func (p *Project) decide(id string, rev int, ok bool, reason, actor string) erro
 	if reason != "" {
 		notes = []string{reason}
 	}
-	return p.append(Event{Type: "decided", Actor: actor, WorkID: d.WorkID, ID: id, Rev: rev, Content: d.Content, OK: &ok, Notes: notes})
+	return p.append(event{Type: "decided", Actor: actor, WorkID: d.WorkID, ID: id, Rev: rev, Content: d.content, OK: &ok, Notes: notes})
 }
 
 func (p *Project) stale(d *Doc) []string {
@@ -260,7 +275,7 @@ func (p *Project) stale(d *Doc) []string {
 			out = append(out, err.Error())
 			continue
 		}
-		in, err := p.doc(id)
+		in, err := p.Doc(id)
 		switch {
 		case err != nil:
 			out = append(out, err.Error())
@@ -273,26 +288,26 @@ func (p *Project) stale(d *Doc) []string {
 
 // appliedChange: a change stays valid after it has been applied to its target.
 func (p *Project) appliedChange(id string, rev int, change string) bool {
-	return slices.ContainsFunc(p.events, func(e Event) bool {
+	return slices.ContainsFunc(p.events, func(e event) bool {
 		return e.Type == "revised" && e.ID == id && e.Rev == rev && slices.Contains(e.Notes, "change "+change)
 	})
 }
 
-// state is always computed from the journal and the working copy.
-func (p *Project) state(d *Doc) string {
+// State is always computed from the journal and the working copy.
+func (p *Project) State(d *Doc) string {
 	got, body, err := p.file(d)
 	switch {
 	case errors.Is(err, os.ErrNotExist):
 		return "missing"
 	case err != nil:
 		return "broken"
-	case digest(body) != d.Content || !slices.Equal(got.From, d.From):
+	case digest(body) != d.content || !slices.Equal(got.From, d.From):
 		return "draft"
-	case d.Decision != nil && !*d.Decision.OK:
+	case d.decision != nil && !*d.decision.OK:
 		return "rejected"
-	case d.Checked == nil:
+	case d.checked == nil:
 		return "unchecked"
-	case !*d.Checked.OK:
+	case !*d.checked.OK:
 		return "failed"
 	case len(p.stale(d)) > 0:
 		return "stale"

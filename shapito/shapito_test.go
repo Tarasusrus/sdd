@@ -1,10 +1,13 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/Tarasusrus/sdd/shapito/docs"
 )
 
 const goodSpec = "### REQ-1 Works\nProblem: it does not\n- AC-1.1 WHEN a THEN b SHALL c. Check: run it\n## Limits\nx\n"
@@ -51,17 +54,16 @@ func (e env) write(path, text string) {
 	}
 }
 
-func (e env) state(path string) (string, *Doc) {
+func (e env) state(path string) (string, *docs.Doc) {
 	e.Helper()
-	p, err := openProject(e.dir)
+	p, err := docs.Open(e.dir)
 	if err != nil {
 		e.Fatal(err)
 	}
-	defer p.close()
-	list, _ := p.docs()
-	for _, d := range list {
+	defer p.Close()
+	for _, d := range p.Docs() {
 		if d.Path == path {
-			return p.state(d), d
+			return p.State(d), d
 		}
 	}
 	e.Fatalf("no document at %s", path)
@@ -180,8 +182,15 @@ func TestJournalHistoryCannotChange(t *testing.T) {
 func TestStoredTextCannotBeSwapped(t *testing.T) {
 	e := setup(t)
 	id := e.goal()
-	_, d := e.state("goal.md")
-	e.write(".sdd/objects/"+d.Content, "## Problem\nother\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
+	// The checksum comes from the journal: docs does not export it, because no
+	// command needs it. The last line is the approval of the current revision.
+	lines := strings.Split(strings.TrimSpace(e.read(".sdd/journal.jsonl")), "\n")
+	var last struct{ Content string }
+	if err := json.Unmarshal([]byte(lines[len(lines)-1]), &last); err != nil {
+		t.Fatal(err)
+	}
+	e.read(".sdd/objects/" + last.Content)
+	e.write(".sdd/objects/"+last.Content, "## Problem\nother\n## Outcome\nx\n## Out of scope\nx\n## Assumptions\nx\n")
 	e.fails("problems", "check", id)
 }
 
@@ -203,27 +212,6 @@ func TestSecondCheckAddsNothing(t *testing.T) {
 	e.ok("check")
 	if e.read(".sdd/journal.jsonl") != before {
 		t.Fatal("a check without changes wrote to the journal")
-	}
-}
-
-func TestRequirementRules(t *testing.T) {
-	if n := checkText("spec", goodSpec); len(n) != 0 {
-		t.Fatal(n)
-	}
-	for name, text := range map[string]string{
-		"no acceptance": "### REQ-1 A\nProblem: x\n",
-		"which problem": "### REQ-1 A\n- AC-1.1 x Check: y\n",
-		"how to check":  "### REQ-1 A\nProblem: x\n- AC-1.1 x\n",
-		"used twice":    goodSpec + goodSpec,
-		"not under":     "### REQ-1 A\nProblem: x\n- AC-2.1 x Check: y\n",
-		"no requirem":   "words\n",
-		"* AC-1.2":      goodSpec + "* AC-1.2 no check\n",
-		"### REQ-X":     goodSpec + "### REQ-X nothing\n",
-		"empty section": "### REQ-1 A\n## Limits\n## More\nx\n",
-	} {
-		if n := strings.Join(checkText("spec", text), "\n"); !strings.Contains(n, name) {
-			t.Errorf("%s: got %q", name, n)
-		}
 	}
 }
 

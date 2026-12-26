@@ -1,4 +1,4 @@
-package main
+package docs
 
 import (
 	"bytes"
@@ -12,7 +12,7 @@ import (
 
 var kinds = map[string]bool{"context": true, "research": true, "goal": true, "spec": true, "design": true, "plan": true, "report": true}
 
-type Passport struct {
+type passport struct {
 	Schema  int      `json:"schema_version"`
 	ID      string   `json:"id"`
 	Kind    string   `json:"kind"`
@@ -30,14 +30,14 @@ func makeID(kind, work, created, path string) string {
 	return fmt.Sprintf("%s-%s-%s", strings.ToUpper(kind), strings.ReplaceAll(created[:10], "-", ""), tail)
 }
 
-func (p Passport) render(body []byte) []byte {
+func (p passport) render(body []byte) []byte {
 	head := fmt.Sprintf("---\nschema_version: %d\nid: %s\nkind: %s\nwork_id: %s\nrevision: %d\ncreated_at: %s\nupdated_at: %s\nderived_from: [%s]\n---\n",
 		p.Schema, p.ID, p.Kind, p.WorkID, p.Rev, p.Created, p.Updated, strings.Join(p.From, ", "))
 	return append([]byte(head), body...)
 }
 
-func parse(raw []byte) (Passport, []byte, error) {
-	var p Passport
+func parse(raw []byte) (passport, []byte, error) {
+	var p passport
 	raw = bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
 	rest, ok := bytes.CutPrefix(raw, []byte("---\n"))
 	if !ok {
@@ -69,7 +69,7 @@ func parse(raw []byte) (Passport, []byte, error) {
 			if !strings.HasPrefix(v, "[") || !strings.HasSuffix(v, "]") {
 				return p, body, errors.New("derived_from must be one line: [ID@1, ID@2]")
 			}
-			p.From = splitRefs(v[1 : len(v)-1])
+			p.From = SplitRefs(v[1 : len(v)-1])
 		default:
 			return p, body, fmt.Errorf("unknown passport line %q", line)
 		}
@@ -77,7 +77,8 @@ func parse(raw []byte) (Passport, []byte, error) {
 	return p, body, nil
 }
 
-func splitRefs(s string) []string {
+// SplitRefs splits "ID@1, ID@2" and does not check the parts.
+func SplitRefs(s string) []string {
 	refs := []string{}
 	for _, r := range strings.Split(s, ",") {
 		if r = strings.TrimSpace(r); r != "" {
