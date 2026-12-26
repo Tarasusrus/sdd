@@ -40,11 +40,32 @@ func TestNewRefusesSecretsItCannotHide(t *testing.T) {
 	}
 }
 
+// A number has endless spellings in JSON, so a secret must have a Latin letter.
+func TestNewRefusesSecretsWithoutLetters(t *testing.T) {
+	for name, c := range map[string]struct{ secret, core string }{
+		"digits":           {"1234567890123456", "123456"},
+		"digits and marks": {"1234.5678-9012345", "1234.5"},
+		"only marks":       {"-_.~+/=-_.~+/=-_", "/=-_."},
+	} {
+		_, err := New("", "good-secret-0123456789", c.secret)
+		if err == nil {
+			t.Errorf("%s: accepted", name)
+			continue
+		}
+		if strings.Contains(err.Error(), c.core) {
+			t.Errorf("%s: the error names the secret: %v", name, err)
+		}
+	}
+}
+
 func TestNewAcceptsSecretsItCanHide(t *testing.T) {
 	for name, secret := range map[string]string{
 		"16 signs":             "abcdefghijklmnop",
 		"16 signs in spaces":   " \tabcdefghijklmnop\r\n",
-		"only allowed marks":   "-_.~+/=-_.~+/=-_",
+		"all allowed marks":    "-_.~+/=-_.~+/=-a",
+		"one letter, first":    "Z234567890123456",
+		"one letter, last":     "123456789012345z",
+		"like a number":        "1234567890e12345",
 		"ends of the alphabet": "azAZ09azAZ09azAZ",
 		"long":                 strings.Repeat("aB3-", 1024),
 	} {
@@ -99,13 +120,12 @@ func TestSecretWithEscapedSlashIsHidden(t *testing.T) {
 	}
 }
 
-// A secret may look like a piece of JSON itself: the letter of an escape or a
-// number. Hiding it must not break the line around it.
+// A secret may look like a piece of JSON itself: the letter of an escape.
+// Hiding it must not break the line around it.
 func TestHidingKeepsLinesJSON(t *testing.T) {
 	for name, c := range map[string]struct{ secret, text, verdict string }{
 		"letter of a newline": {"nabcdefghijklmnop", "\nabcdefghijklmnop", `{"x":"\nabcdefghijklmnop"}`},
 		"code of a character": {"u001babcdefghijk", "\x1babcdefghijk", `{"x":"\u001babcdefghijk"}`},
-		"number":              {"1234567890123456", "1234567890123456", `{"x":1234567890123456}`},
 	} {
 		t.Run(name, func(t *testing.T) {
 			rec := recorder(t, c.secret)
@@ -121,9 +141,6 @@ func TestHidingKeepsLinesJSON(t *testing.T) {
 				for _, line := range strings.Split(read(t, file), "\n") {
 					if !json.Valid([]byte(line)) {
 						t.Errorf("%s: not JSON: %s", filepath.Base(file), line)
-					}
-					if name == "number" && strings.Contains(line, c.secret) {
-						t.Errorf("%s: the secret is there: %s", filepath.Base(file), line)
 					}
 				}
 			}

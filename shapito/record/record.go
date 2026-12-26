@@ -57,8 +57,8 @@ type Recorder struct {
 	hide *strings.Replacer
 }
 
-var hideable = regexp.MustCompile(`^[A-Za-z0-9_.~+/=-]{16,}$`)          // shorter ones occur in ordinary text, other signs have many spellings
-var scalars = regexp.MustCompile(`"(?:[^"\\]|\\.)*"|[-0-9][-+.0-9eE]*`) // strings and numbers of a JSON text
+var hideable = regexp.MustCompile(`^[A-Za-z0-9_.~+/=-]{16,}$`) // shorter ones occur in ordinary text, other signs have many spellings
+var quoted = regexp.MustCompile(`"(?:[^"\\]|\\.)*"`)           // strings of a JSON text; its numbers stay as they are
 
 // New takes every secret known to the factory; one it cannot hide reliably is an
 // error. A secret split between two lines, or encoded, will not be recognised.
@@ -70,8 +70,8 @@ func New(secrets ...string) (*Recorder, error) {
 		if s == "" {
 			continue
 		}
-		if !hideable.MatchString(s) {
-			return nil, fmt.Errorf("secret %d cannot be hidden: want at least 16 Latin letters, digits or - _ . ~ + / =", i+1)
+		if !hideable.MatchString(s) || strings.ToLower(s) == strings.ToUpper(s) { // no letter: a number has endless spellings in JSON
+			return nil, fmt.Errorf("secret %d cannot be hidden: want at least 16 Latin letters, digits or - _ . ~ + / =, with at least one letter", i+1)
 		}
 		forms = append(forms, s, strings.ReplaceAll(s, "/", `\/`)) // many programs write / so in JSON
 	}
@@ -83,16 +83,18 @@ func New(secrets ...string) (*Recorder, error) {
 	return &Recorder{hide: strings.NewReplacer(pairs...)}, nil
 }
 
-// hideJSON looks at values: in their spelling the "n" of "\n" could pass for a part of a secret.
+// hideJSON looks at values of strings: in their spelling the "n" of "\n" could pass for a part of a secret.
+// A text that is not JSON has no values and is searched as it is.
 func (r *Recorder) hideJSON(text string) string {
-	if !strings.Contains(text, `\`) && r.hide.Replace(text) == text {
-		return text // values are spelled as they are; scalars is slow on long lines
+	plain := r.hide.Replace(text)
+	if plain == text && !strings.Contains(text, `\`) || !json.Valid([]byte(text)) {
+		return plain // the first check also spares long lines: quoted is slow on them
 	}
-	return scalars.ReplaceAllStringFunc(text, func(old string) string {
-		value := old
-		_ = json.Unmarshal([]byte(old), &value) // fails on a number, which stays as it is
+	return quoted.ReplaceAllStringFunc(text, func(old string) string {
+		var value string
+		_ = json.Unmarshal([]byte(old), &value) // a string of valid JSON always decodes
 		if hidden := r.hide.Replace(value); hidden != value {
-			b, _ := encode(hidden) // a string always encodes; a number becomes one
+			b, _ := encode(hidden) // a string always encodes
 			return string(b)
 		}
 		return old
@@ -148,7 +150,7 @@ func (r *Recorder) Create(dir string, s Start) (*Run, error) {
 	for _, f := range []struct {
 		name string
 		text string
-	}{{"assignment.json", r.hide.Replace(string(s.Assignment))}, {"grant.json", r.hide.Replace(string(s.Grant))}, {"brief.md", r.hide.Replace(string(s.Brief))}, {"run.json", r.hideJSON(string(info))}} {
+	}{{"assignment.json", r.hideJSON(string(s.Assignment))}, {"grant.json", r.hideJSON(string(s.Grant))}, {"brief.md", r.hide.Replace(string(s.Brief))}, {"run.json", r.hideJSON(string(info))}} {
 		if err := os.WriteFile(filepath.Join(dir, f.name), []byte(f.text), 0o600); err != nil {
 			return nil, err
 		}
@@ -178,16 +180,17 @@ func (r *Run) Delivery(changed, dropped []string) error {
 // about its origin stays inside "line". Bytes that are not UTF-8 are replaced,
 // because JSON cannot hold them.
 func (r *Run) Output(from Source, line string) error {
-	return r.event("output", from.name, map[string]any{"line": line}, false)
+	b, _ := encode(r.rec.hideJSON(line)) // a string always encodes
+	return r.event("output", from.name, map[string]any{}, false, `,"line":`+string(b))
 }
 
 func (r *Run) factory(name string, fields map[string]any) error {
-	return r.event(name, "factory", fields, true)
+	return r.event(name, "factory", fields, true, "")
 }
 
-func (r *Run) event(name, from string, fields map[string]any, durable bool) error {
+func (r *Run) event(name, from string, fields map[string]any, durable bool, hidden string) error {
 	fields["v"], fields["cycle"], fields["event"], fields["from"] = version, r.id(), name, from
-	return r.rec.add(filepath.Join(r.dir, "events.jsonl"), durable, func(now string) any {
+	return r.rec.add(filepath.Join(r.dir, "events.jsonl"), durable, hidden, func(now string) any {
 		fields["at"] = now
 		return fields
 	})
@@ -227,7 +230,7 @@ func (r *Recorder) Decide(path string, d Decision) error {
 	if len(d.Verdict) == 0 {
 		d.Verdict = nil // empty but not nil is an error to the encoder
 	}
-	return r.add(path, true, func(now string) any {
+	return r.add(path, true, "", func(now string) any {
 		return struct {
 			V    int    `json:"v"`
 			Time string `json:"time"`
@@ -240,7 +243,9 @@ func (r *Recorder) Decide(path string, d Decision) error {
 // cut off by a crash or a full disk is then closed by the next one, and there
 // is no need to read the file to find out. The price: the last line has no
 // newline at its end, so a reader tells a cut-off line by its broken JSON.
-func (r *Recorder) add(path string, durable bool, line func(now string) any) error {
+// hidden is a ready field for the end of the line: hiding it again, now as a
+// value inside the line, would take "n" of its "\n" for a part of a secret.
+func (r *Recorder) add(path string, durable bool, hidden string, line func(now string) any) error {
 	// The time is taken under the lock, so the order of lines is the order of time.
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -248,7 +253,7 @@ func (r *Recorder) add(path string, durable bool, line func(now string) any) err
 	if err != nil {
 		return err
 	}
-	text := r.hideJSON(string(b))
+	text := strings.TrimSuffix(r.hideJSON(string(b)), "}") + hidden + "}"
 	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
