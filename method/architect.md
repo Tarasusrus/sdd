@@ -7,7 +7,7 @@ When you are called
 
 specification → the analyst cuts it into stories → **you design the current story** → the analyst cuts it into tasks → coder
 
-You are called again when a new story starts or when a coder hits a wall that is about structure.
+You are called again when a new story starts, when a coder hits a wall that is about structure, or when a task stays too big after two splits.
 
 What to design
 
