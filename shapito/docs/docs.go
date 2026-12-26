@@ -61,6 +61,10 @@ func (p *Project) docs() ([]*Doc, map[string]*Doc) {
 			}
 		}
 	}
+	// The caller may change what it gets; the list in the journal must not follow.
+	for _, d := range list {
+		d.From = slices.Clone(d.From)
+	}
 	return list, byID
 }
 
@@ -149,7 +153,7 @@ func (p *Project) Create(kind, work, path string, from []string, actor string) (
 		t = now()
 		id = makeID(kind, work, t, path)
 	}
-	pass := passport{Schema: 1, ID: id, Kind: kind, WorkID: work, Rev: 1, Created: t, Updated: t, From: from}
+	pass := passport{Schema: 1, ID: id, Kind: kind, WorkID: work, Rev: 1, Created: t, Updated: t, From: slices.Clone(from)}
 	sum, err := p.store(nil)
 	if err != nil {
 		return nil, err
@@ -163,7 +167,7 @@ func (p *Project) Create(kind, work, path string, from []string, actor string) (
 		os.Remove(full)
 		return nil, err
 	}
-	return &Doc{passport: pass, Path: path}, nil
+	return p.Doc(id)
 }
 
 func (p *Project) refsExist(refs []string) error {
@@ -219,7 +223,10 @@ func (p *Project) Revise(id string, base int, change, actor string) (*Doc, error
 	if err := p.append(event{Time: pass.Updated, Type: "revised", Actor: actor, WorkID: d.WorkID, ID: id, Rev: pass.Rev, Content: sum, Pass: &pass, Notes: notes}); err != nil {
 		return nil, err
 	}
-	return &Doc{passport: pass, Path: d.Path}, writeFile(filepath.Join(p.root, d.Path), pass.render(body))
+	if d, err = p.Doc(id); err != nil {
+		return nil, err
+	}
+	return d, writeFile(filepath.Join(p.root, d.Path), pass.render(body))
 }
 
 func (p *Project) everAccepted(id string) bool {
@@ -293,8 +300,13 @@ func (p *Project) appliedChange(id string, rev int, change string) bool {
 	})
 }
 
-// State is always computed from the journal and the working copy.
+// State is always computed from the journal and the working copy. Only the id
+// is taken from d; a document the journal does not know is missing.
 func (p *Project) State(d *Doc) string {
+	d, err := p.Doc(d.ID)
+	if err != nil {
+		return "missing"
+	}
 	got, body, err := p.file(d)
 	switch {
 	case errors.Is(err, os.ErrNotExist):

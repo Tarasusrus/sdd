@@ -21,8 +21,13 @@ var sections = map[string][]string{
 }
 
 // Check verifies the recorded revision, repairs service fields of the passport
-// and accepts working documents that need no separate approval.
+// and accepts working documents that need no separate approval. Only the id is
+// taken from d, the rest comes from the journal.
 func (p *Project) Check(d *Doc) ([]string, error) {
+	d, err := p.Doc(d.ID)
+	if err != nil {
+		return nil, err
+	}
 	got, body, err := p.repair(d)
 	if os.IsNotExist(err) {
 		return []string{"the file is missing: " + d.Path}, nil
