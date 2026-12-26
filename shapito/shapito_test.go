@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Tarasusrus/sdd/shapito/docs"
+	"github.com/Tarasusrus/shapito/shapito/docs"
 )
 
 const goodSpec = "### REQ-1 Works\nProblem: it does not\n- AC-1.1 WHEN a THEN b SHALL c. Check: run it\n## Limits\nx\n"

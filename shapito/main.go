@@ -11,7 +11,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Tarasusrus/sdd/shapito/docs"
+	"github.com/Tarasusrus/shapito/shapito/docs"
 )
 
 const usage = `shapito init

@@ -1,3 +1,3 @@
-module github.com/Tarasusrus/sdd/shapito
+module github.com/Tarasusrus/shapito/shapito
 
 go 1.23

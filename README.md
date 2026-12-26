@@ -4,7 +4,7 @@
 
 **Circus-driven development.** *The circus leaves town. The spec stays.*
 
-A *shapito* (шапито) is a travelling circus tent: it goes up in any field, and SDD is meant to go up in any folder. Under the big top: a troupe of AI agents, a journal, and a grumpy Archivist. The method underneath is still SDD, Spec-Driven Development, and so is the name of this repo.
+A *shapito* (шапито) is a travelling circus tent: it goes up in any field, and SDD is meant to go up in any folder. Under the big top: a troupe of AI agents, a journal, and a grumpy Archivist. The method underneath is still SDD, Spec-Driven Development.
 
 Personal methodology for spec-driven AI development plus a public archive of sanitized examples.
 
@@ -96,7 +96,7 @@ You don't have to decide by hand: start every task with `method/sdd.md` and it p
 Install once (Claude Code; other agents: point them at the same file):
 
 ```
-git clone https://github.com/Tarasusrus/sdd ~/.sdd-method
+git clone https://github.com/Tarasusrus/shapito ~/.sdd-method
 mkdir -p ~/.claude/commands
 echo 'Read ~/.sdd-method/method/sdd.md and follow it. Task: $ARGUMENTS' > ~/.claude/commands/sdd.md
 ```
